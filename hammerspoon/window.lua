@@ -221,6 +221,7 @@ end)
 -- by bundle ID, mapped to the menu item that toggles it. Menu titles are
 -- matched exactly, case included.
 local OWN_FULL_SCREEN = {
+  -- ["com.github.wez.wezterm"] = {"View", "Toggle full screen mode"},
   ["com.github.wez.wezterm"] = {"View", "Enter Full Screen"},
 }
 

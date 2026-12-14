@@ -54,7 +54,10 @@ config.window_decorations = "RESIZE"
 
 config.max_fps = 120
 -- config.font = wezterm.font("DejaVuSansM Nerd Font Mono")
-config.font = wezterm.font("JetBrains Mono", { weight = "DemiBold" })
+config.font = wezterm.font_with_fallback({
+  { family = "JetBrains Mono", weight = "DemiBold" },
+  "Unifont",
+})
 -- config.window_frame = {
 --   font = wezterm.font("Hack Nerd Font", { weight = "DemiBold" }),
 -- }
@@ -74,14 +77,16 @@ config.line_height = 1.3
 config.initial_cols = 180
 config.initial_rows = 60
 
+-- config.enable_kitty_keyboard = true
+
 config.keys = {
   {
     key = 'Backspace',
     mods = 'CMD',
     action = wezterm.action.SendKey { key = 'u', mods = 'CTRL' },
   },
-  { key = 'LeftArrow', mods = 'CMD|OPT', action = wezterm.action.SendKey { key = 'LeftArrow', mods = 'ALT|SHIFT' } },
-  { key = 'RightArrow', mods = 'CMD|OPT', action = wezterm.action.SendKey { key = 'RightArrow', mods = 'ALT|SHIFT' } },
+  -- { key = 'LeftArrow', mods = 'CMD|OPT', action = wezterm.action.SendKey { key = 'LeftArrow', mods = 'ALT|SHIFT' } },
+  -- { key = 'RightArrow', mods = 'CMD|OPT', action = wezterm.action.SendKey { key = 'RightArrow', mods = 'ALT|SHIFT' } },
   { key = 'Enter', mods = 'SHIFT', action = wezterm.action.SendString('\x1b\r') },
 }
 

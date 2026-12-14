@@ -66,7 +66,10 @@ brew "wget"
 brew "yq"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# Cross-platform Text Expander written in Rust
+cask "espanso"
 # Fonts
+cask "font-gnu-unifont"
 cask "font-jetbrains-mono-nerd-font"
 # Desktop automation application
 cask "hammerspoon"
