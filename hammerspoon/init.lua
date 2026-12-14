@@ -14,11 +14,23 @@ require("scroll").start()
 -- Terminal theme follows WezTerm's screen: E-Ink on the B13, dark elsewhere.
 require("theme").start()
 
--- Bring the terminal forward, launching it first if it isn't running. Bundle
--- ID rather than name so a renamed .app or a lookalike can't be picked up.
--- Deliberately not on HYPER: that layer is for window management.
-hs.hotkey.bind({"ctrl", "alt"}, "T", function()
-  hs.application.launchOrFocusByBundleID("com.github.wez.wezterm")
+-- Bring an app forward, launching it first if it isn't running.
+local function focusApp(bundleID)
+  return function() hs.application.launchOrFocusByBundleID(bundleID) end
+end
+
+local focusTerminal = focusApp("com.github.wez.wezterm")
+local focusEditor = focusApp("com.microsoft.VSCode")
+
+-- Default browser
+local focusBrowser = focusApp(hs.urlevent.getDefaultHandler("http"))
+
+-- F20 is a tap of right cmd on the Keychron (see via/);
+hs.hotkey.bind({}, "f20", focusTerminal)
+
+-- F17 (Fn+Insert on the Keychron): press Enter in the tmux pane last used.
+hs.hotkey.bind({}, "f17", function()
+  hs.task.new("/opt/homebrew/bin/tmux", nil, {"send-keys", "Enter"}):start()
 end)
 
 -- Global, not local: an eventtap that nothing references gets garbage
@@ -42,6 +54,8 @@ end)
 
 ctrlS:start()
 
+-- HYPER is the general Hammerspoon layer: arrows and keys for windows, letters
+-- for apps.
 local HYPER = {"cmd", "alt", "ctrl"}
 
 local bindings = {
@@ -60,7 +74,10 @@ local bindings = {
   A     = window.moveLeft,
   D     = window.moveRight,
   C     = window.center,
-  F     = window.toggleFullScreen, -- app's own full screen, else macOS's
+  F     = window.toggleFullScreen,
+  T     = focusTerminal,
+  B     = focusBrowser,
+  E     = focusEditor,
 }
 
 for key, handler in pairs(bindings) do

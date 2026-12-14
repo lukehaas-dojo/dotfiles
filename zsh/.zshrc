@@ -33,6 +33,7 @@ alias gf='git fetch'
 alias grb='git rebase'
 alias grba='git rebase --abort'
 alias grbc='git rebase --continue'
+alias ghpr='gh pr view --web'
 
 # checkout default branch
 gcm() {
@@ -46,6 +47,8 @@ gsquash() {
   local b=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
   git reset --soft "$(git merge-base "$b" HEAD)" && git commit "$@"
 }
+
+alias chopen='git ls-files -z -m -o --exclude-standard | xargs -0 code .'
 
 # Zsh plugins
 zinit light zsh-users/zsh-syntax-highlighting
